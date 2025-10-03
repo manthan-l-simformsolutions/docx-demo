@@ -1,3 +1,72 @@
+## Next.js + Tailwind CSS + docx POC
+
+This project demonstrates comprehensive usage of the npm `docx` library inside a Next.js (App Router) application with Tailwind CSS. It showcases server-side generation of `.docx` files covering paragraphs, styles, headers/footers, lists, tables, images, hyperlinks, table of contents, page setup, and multiple sections.
+
+### Getting Started
+
+1. Install dependencies:
+```bash
+npm install
+```
+2. Run the dev server:
+```bash
+npm run dev
+```
+3. Open `http://localhost:3000` and click any card to download the corresponding `.docx` example.
+
+### Project Structure
+
+- `src/lib/docxExamples.ts`: Central place with functions that build each example document using `docx`.
+- `src/app/api/docx/[example]/route.ts`: API route that generates and streams the file for download.
+- `src/app/page.tsx`: Minimal UI listing all examples.
+- `public/images/sample.jpg`: Sample image used by the images example.
+
+### Covered docx Features
+
+- **Basic paragraphs and text runs**: Bold, italics, underline, spacing
+- **Custom styles**: Define custom paragraph styles and apply them
+- **Headers & Footers**: Branded header and page-numbered footer
+- **Lists**: Bullet and numbered with multiple levels (custom numbering)
+- **Tables**: Auto-sized simple table with header row
+- **Images**: Embedding images using `ImageRun`
+- **Hyperlinks**: External link with `HyperlinkRef`
+- **Table of Contents**: TOC generation referencing heading levels
+- **Page Setup**: Orientation and margins using `PageOrientation`, `convertInchesToTwip`
+- **Sections**: Multiple sections with different page properties
+
+### API Usage
+
+Download endpoints:
+
+- `/api/docx/basic`
+- `/api/docx/styles`
+- `/api/docx/headersFooters`
+- `/api/docx/lists`
+- `/api/docx/table`
+- `/api/docx/images`
+- `/api/docx/hyperlinks`
+- `/api/docx/toc`
+- `/api/docx/pageSetup`
+- `/api/docx/sections`
+
+All endpoints return `application/vnd.openxmlformats-officedocument.wordprocessingml.document` with a unique filename.
+
+### Implementation Notes
+
+- The documents are created on the server (API route) and returned as streamed responses. This avoids large client bundles and keeps secret or heavy operations server-side.
+- `Packer.toBlob` is used then converted to `ArrayBuffer` for the response body.
+- The images example reads `public/images/sample.jpg` and embeds it via `ImageRun`.
+
+### Extending
+
+- Add new builders in `src/lib/docxExamples.ts` and expose them through the API route by adding an id to the union type `DocExampleId` and handling it in `buildExample`.
+- Add a corresponding card in `src/app/page.tsx`.
+
+### References
+
+- docx GitHub: `https://github.com/dolanmiu/docx`
+- docx docs: `https://docx.js.org/`
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
