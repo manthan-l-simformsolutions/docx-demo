@@ -1,5 +1,3 @@
-import Image from "next/image";
-
 const examples: { id: string; title: string; desc: string }[] = [
   { id: "basic", title: "Basic", desc: "Paragraphs, bold/italic/underline" },
   { id: "styles", title: "Styles", desc: "Custom paragraph styles" },

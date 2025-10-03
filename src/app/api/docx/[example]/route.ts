@@ -7,10 +7,11 @@ export const dynamic = "force-dynamic";
 
 export async function GET(
   req: NextRequest,
-  { params }: { params: { example: DocExampleId } }
+  { params }: { params: Promise<{ example: string }> }
 ) {
   try {
-    const id = params.example;
+    const { example } = await params;
+    const id = example as DocExampleId;
 
     if (id === "images") {
       const filePath = join(process.cwd(), "public", "images", "sample.jpg");
@@ -19,7 +20,7 @@ export async function GET(
       return new Response(built.buffer, {
         headers: {
           "Content-Type": built.mimeType,
-          "Content-Disposition": `attachment; filename=\"${built.fileName}\"`,
+          "Content-Disposition": `attachment; filename="${built.fileName}"`,
           "Cache-Control": "no-store",
         },
       });
@@ -29,7 +30,7 @@ export async function GET(
     return new Response(built.buffer, {
       headers: {
         "Content-Type": built.mimeType,
-        "Content-Disposition": `attachment; filename=\"${built.fileName}\"`,
+        "Content-Disposition": `attachment; filename="${built.fileName}"`,
         "Cache-Control": "no-store",
       },
     });
