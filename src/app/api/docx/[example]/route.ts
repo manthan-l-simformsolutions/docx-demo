@@ -12,7 +12,6 @@ export async function GET(
   try {
     const id = params.example;
 
-    let imageBuffer: ArrayBuffer | undefined;
     if (id === "images") {
       const filePath = join(process.cwd(), "public", "images", "sample.jpg");
       const buffer = await readFile(filePath);
@@ -34,12 +33,14 @@ export async function GET(
         "Cache-Control": "no-store",
       },
     });
-  } catch (err: any) {
-    return new Response(JSON.stringify({ error: err?.message ?? "Unknown error" }), {
+  } catch (err: unknown) {
+    let errorMessage = "Unknown error";
+    if (err instanceof Error && typeof err.message === "string") {
+      errorMessage = err.message;
+    }
+    return new Response(JSON.stringify({ error: errorMessage }), {
       status: 500,
       headers: { "Content-Type": "application/json" },
     });
   }
 }
-
-
